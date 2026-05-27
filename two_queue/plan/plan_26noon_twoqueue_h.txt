@@ -1,0 +1,20 @@
+0.0: -----waiting---- [308.0]
+308.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_1 conf_wrdc1_2)
+308.0: -----waiting---- [334.0]
+334.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_1 conf_wrcc1_2)
+334.0: -----waiting---- [336.0]
+336.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_1 conf_wrac1_2)
+336.0: -----waiting---- [1936.0]
+1936.0: @PlanEND 
+
+Plan-Length:29649
+Elapsed Time: 1936.0
+Metric (Search):1939.0
+Planning Time (msec): 6349
+Heuristic Time (msec): 5252
+Search Time (msec): 6029
+Expanded Nodes:1940
+States Evaluated:114674
+Fixed constraint violations during search (zero-crossing):0
+Number of Dead-Ends detected:0
+Number of Duplicates detected:0
