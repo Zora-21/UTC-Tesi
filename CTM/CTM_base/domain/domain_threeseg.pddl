@@ -1,0 +1,282 @@
+(define (domain urbantraffic)
+  (:types junction link stage configuration)
+
+  (:predicates 
+    (controllable ?i - junction)
+    (inter ?p - stage)
+    (active ?p - stage)
+    (next ?p ?p1 - stage)
+    (trigger ?i - junction)
+    (contains ?i - junction ?p - stage)
+    (endcycle ?i - junction ?p - stage)
+    (activeconf ?i - junction ?c - configuration)
+    (availableconf ?i - junction ?c - configuration)
+  )
+
+  (:functions 
+    (turnrate ?x - stage ?r1 - link  ?r2 - link)   ;; tasso di svolta (veicoli/s)
+    (capacity ?r - link)                            ;; capacità totale del link (veicoli)
+
+    ;; --- capacità dei singoli segmenti (1/3 della totale) ---
+    (cap_in   ?r - link)
+    (cap_mid  ?r - link)
+    (cap_out  ?r - link)
+
+    ;; --- parametri stradali ---
+    (length     ?r - link)  ;; lunghezza totale del link (metri)
+    (free_speed ?r - link)  ;; velocità a flusso libero (m/s)
+
+    ;; --- stato del link (tre serbatoi) ---
+    (occ_in   ?r - link)    ;; veicoli nel primo tratto
+    (occ_mid  ?r - link)    ;; veicoli nel secondo tratto
+    (occ_out  ?r - link)    ;; veicoli nell'ultimo tratto (coda al semaforo)
+
+    (counter   ?r - link)   ;; veicoli transitati (per il goal)
+
+    ;; --- tempi di percorrenza locali (dinamici) ---
+    (travel_time_in   ?r - link)   ;; tempo medio nel segmento in
+    (travel_time_mid  ?r - link)   ;; tempo medio nel segmento mid
+
+    ;; --- memorie per rilevare variazioni ---
+    (prev_occ_in   ?r - link)   ;; occ_in precedente
+    (prev_occ_mid  ?r - link)   ;; occ_mid precedente
+
+    ;; --- semafori ---
+    (confgreentime ?p - stage ?c - configuration)
+    (greentime ?i - junction)
+    (intertime ?i - junction)
+    (interlimit ?p - stage)
+    (countcycle ?i - junction)
+    (cyclelimit)
+  )
+
+  ;; =================================================================
+  ;; SEZIONE 1: GESTIONE SEMAFORICA
+  ;; =================================================================
+
+  (:event confgreenreached
+    :parameters (?p - stage ?i - junction ?c - configuration)
+    :precondition (and 
+      (active ?p) (contains ?i ?p)
+      (activeconf ?i ?c)
+      (>= (greentime ?i) (confgreentime ?p ?c))
+    )
+    :effect (trigger ?i)
+  )
+
+  (:process keepgreen
+    :parameters (?p - stage ?i - junction ?c - configuration)
+    :precondition (and 
+      (active ?p) (contains ?i ?p)
+      (activeconf ?i ?c)
+      (< (greentime ?i) (confgreentime ?p ?c))
+    )
+    :effect (increase (greentime ?i) (* #t 1))
+  )
+
+  ;; =================================================================
+  ;; SEZIONE 2: FLUSSO AL VERDE
+  ;; preleva da occ_out del link a monte e immette in occ_in del link a valle
+  ;; solo se c'è spazio nel primo segmento del link a valle.
+  ;; =================================================================
+
+  (:process flowrun_green
+    :parameters (?p - stage ?r1 ?r2 - link)
+    :precondition (and 
+      (active ?p)
+      (> (occ_out ?r1) 0.0)
+      (> (turnrate ?p ?r1 ?r2) 0.0)
+      (< (occ_in ?r2) (cap_in ?r2))   ;; spazio nel primo segmento a valle
+    )
+    :effect (and
+      (increase (occ_in  ?r2) (* #t (turnrate ?p ?r1 ?r2)))
+      (decrease (occ_out ?r1) (* #t (turnrate ?p ?r1 ?r2)))
+      (increase (counter  ?r2) (* #t (turnrate ?p ?r1 ?r2)))
+    )
+  )
+
+  ;; =================================================================
+  ;; SEZIONE 3: TRANSITO INTERNO (con back‑pressure)
+  ;; =================================================================
+
+  ;; Stadio 1: in -> mid   (solo se mid ha spazio)
+  (:process transit_in_to_mid
+    :parameters (?r - link)
+    :precondition (and
+      (> (occ_in ?r) 0.0)
+      (> (travel_time_in ?r) 0.0)
+      (< (occ_mid ?r) (cap_mid ?r))   ;; back‑pressure
+    )
+    :effect (and
+      (decrease (occ_in  ?r) (* #t (/ (occ_in  ?r) (travel_time_in ?r))))
+      (increase (occ_mid ?r) (* #t (/ (occ_in  ?r) (travel_time_in ?r))))
+    )
+  )
+
+  ;; Stadio 2: mid -> out  (solo se out ha spazio)
+  (:process transit_mid_to_out
+    :parameters (?r - link)
+    :precondition (and
+      (> (occ_mid ?r) 0.0)
+      (> (travel_time_mid ?r) 0.0)
+      (< (occ_out ?r) (cap_out ?r))   ;; back‑pressure
+    )
+    :effect (and
+      (decrease (occ_mid ?r) (* #t (/ (occ_mid ?r) (travel_time_mid ?r))))
+      (increase (occ_out ?r) (* #t (/ (occ_mid ?r) (travel_time_mid ?r))))
+    )
+  )
+
+  ;; =================================================================
+  ;; SEZIONE 4: AGGIORNAMENTO DINAMICO DEI TEMPI DI VIAGGIO LOCALI
+  ;; =================================================================
+
+  ;; --- Segmento IN ---
+  (:event recompute_travel_time_in_up
+    :parameters (?r - link)
+    :precondition (and
+      (<= (capacity ?r) 10000.0)
+      (>= (occ_in ?r) (+ (prev_occ_in ?r) 0.2))
+      (> (- (cap_in ?r) (occ_in ?r)) 0.01)   ;; evita divisione per zero
+    )
+    :effect (and
+      (assign (prev_occ_in ?r) (occ_in ?r))
+      (assign (travel_time_in ?r)
+              (* (/ (/ (length ?r) 3.0) (free_speed ?r))
+                 (+ 1.0
+                    (* 0.15
+                       (* (* (/ (occ_in ?r) (cap_in ?r))
+                             (/ (occ_in ?r) (cap_in ?r)))
+                          (* (/ (occ_in ?r) (cap_in ?r))
+                             (/ (occ_in ?r) (cap_in ?r))))))))
+    )
+  )
+
+  (:event recompute_travel_time_in_down
+    :parameters (?r - link)
+    :precondition (and
+      (<= (capacity ?r) 10000.0)
+      (<= (occ_in ?r) (- (prev_occ_in ?r) 0.2))
+      (> (- (cap_in ?r) (occ_in ?r)) 0.01)
+    )
+    :effect (and
+      (assign (prev_occ_in ?r) (occ_in ?r))
+      (assign (travel_time_in ?r)
+              (* (/ (/ (length ?r) 3.0) (free_speed ?r))
+                 (+ 1.0
+                    (* 0.15
+                       (* (* (/ (occ_in ?r) (cap_in ?r))
+                             (/ (occ_in ?r) (cap_in ?r)))
+                          (* (/ (occ_in ?r) (cap_in ?r))
+                             (/ (occ_in ?r) (cap_in ?r))))))))
+    )
+  )
+
+  ;; --- Segmento MID ---
+  (:event recompute_travel_time_mid_up
+    :parameters (?r - link)
+    :precondition (and
+      (<= (capacity ?r) 10000.0)
+      (>= (occ_mid ?r) (+ (prev_occ_mid ?r) 0.2))
+      (> (- (cap_mid ?r) (occ_mid ?r)) 0.01)
+    )
+    :effect (and
+      (assign (prev_occ_mid ?r) (occ_mid ?r))
+      (assign (travel_time_mid ?r)
+              (* (/ (/ (length ?r) 3.0) (free_speed ?r))
+                 (+ 1.0
+                    (* 0.15
+                       (* (* (/ (occ_mid ?r) (cap_mid ?r))
+                             (/ (occ_mid ?r) (cap_mid ?r)))
+                          (* (/ (occ_mid ?r) (cap_mid ?r))
+                             (/ (occ_mid ?r) (cap_mid ?r))))))))
+    )
+  )
+
+  (:event recompute_travel_time_mid_down
+    :parameters (?r - link)
+    :precondition (and
+      (<= (capacity ?r) 10000.0)
+      (<= (occ_mid ?r) (- (prev_occ_mid ?r) 0.2))
+      (> (- (cap_mid ?r) (occ_mid ?r)) 0.01)
+    )
+    :effect (and
+      (assign (prev_occ_mid ?r) (occ_mid ?r))
+      (assign (travel_time_mid ?r)
+              (* (/ (/ (length ?r) 3.0) (free_speed ?r))
+                 (+ 1.0
+                    (* 0.15
+                       (* (* (/ (occ_mid ?r) (cap_mid ?r))
+                             (/ (occ_mid ?r) (cap_mid ?r)))
+                          (* (/ (occ_mid ?r) (cap_mid ?r))
+                             (/ (occ_mid ?r) (cap_mid ?r))))))))
+    )
+  )
+
+  ;; =================================================================
+  ;; SEZIONE 5: AZIONE DI CAMBIO CONFIGURAZIONE (tollerante)
+  ;; =================================================================
+
+  (:action changeConfiguration
+    :parameters (?p - stage ?i - junction ?c1 ?c2 - configuration)
+    :precondition (and
+      (inter ?p)
+      (controllable ?i)
+      (>= (countcycle ?i) (cyclelimit))
+      (endcycle ?i ?p)
+
+      (= (intertime ?i) (- (interlimit ?p) 1))
+      
+      (availableconf ?i ?c2)
+      (activeconf ?i ?c1)
+      (not (activeconf ?i ?c2))
+    )
+    :effect (and 
+      (not (activeconf ?i ?c1))
+      (activeconf ?i ?c2)
+      (assign (countcycle ?i) 0)
+    )
+  )
+
+  ;; =================================================================
+  ;; SEZIONE 6: TRANSIZIONI DI STATO SEMAFORICHE
+  ;; =================================================================
+
+  (:event trigger-inter
+    :parameters (?p - stage ?i - junction)
+    :precondition (and
+      (trigger ?i)
+      (active ?p) (contains ?i ?p)
+    )
+    :effect (and
+      (not (trigger ?i))
+      (not (active ?p))
+      (inter ?p)
+      (assign (greentime ?i) 0)
+    )
+  )
+
+  (:process keepinter
+    :parameters (?p - stage ?i - junction)
+    :precondition (and 
+      (inter ?p) (contains ?i ?p)
+      (< (intertime ?i) (interlimit ?p))
+    )
+    :effect (increase (intertime ?i) (* #t 1))
+  )
+
+  (:event trigger-change
+    :parameters (?p ?p1 - stage ?i - junction)
+    :precondition (and 
+      (inter ?p) (contains ?i ?p)
+      (next ?p ?p1)
+      (>= (intertime ?i) (- (interlimit ?p) 0.1))
+    )
+    :effect (and
+      (not (inter ?p))
+      (active ?p1)
+      (assign (intertime ?i) 0)
+      (when (endcycle ?i ?p1) (increase (countcycle ?i) 1))
+    )
+  )
+)

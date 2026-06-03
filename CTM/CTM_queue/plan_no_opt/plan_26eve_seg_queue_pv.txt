@@ -1,0 +1,76 @@
+0: -----waiting---- [326.0]
+326.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_1 conf_wrbc1_2)
+326.0: -----waiting---- [339.0]
+339.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_1 conf_wrfc1_2)
+339.0: -----waiting---- [348.0]
+348.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_1 conf_wrdc1_2)
+348.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_1 conf_wrec1_5)
+348.0: -----waiting---- [494.0]
+494.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_1 conf_wrcc1_2)
+494.0: -----waiting---- [699.0]
+699.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_2 conf_wrfc1_3)
+699.0: -----waiting---- [708.0]
+708.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_5 conf_wrec1_1)
+708.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_2 conf_wrdc1_6)
+708.0: -----waiting---- [1046.0]
+1046.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_2 conf_wrbc1_6)
+1046.0: -----waiting---- [1059.0]
+1059.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_3 conf_wrfc1_2)
+1059.0: -----waiting---- [1068.0]
+1068.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_1 conf_wrec1_5)
+1068.0: -----waiting---- [1248.0]
+1248.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_6 conf_wrdc1_3)
+1248.0: -----waiting---- [1419.0]
+1419.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_2 conf_wrfc1_3)
+1419.0: -----waiting---- [1428.0]
+1428.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_5 conf_wrec1_4)
+1428.0: -----waiting---- [1586.0]
+1586.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_6 conf_wrbc1_3)
+1586.0: -----waiting---- [1608.0]
+1608.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_3 conf_wrdc1_6)
+1608.0: -----waiting---- [1779.0]
+1779.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_3 conf_wrfc1_4)
+1779.0: -----waiting---- [1788.0]
+1788.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_4 conf_wrec1_5)
+1788.0: -----waiting---- [1841.0]
+1841.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_1 conf_wrac1_4)
+1841.0: -----waiting---- [1946.0]
+1946.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_3 conf_wrbc1_2)
+1946.0: -----waiting---- [1968.0]
+1968.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_6 conf_wrdc1_1)
+1968.0: -----waiting---- [2139.0]
+2139.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_4 conf_wrfc1_6)
+2139.0: -----waiting---- [2148.0]
+2148.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_5 conf_wrec1_2)
+2148.0: -----waiting---- [2201.0]
+2201.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_4 conf_wrac1_1)
+2201.0: -----waiting---- [2306.0]
+2306.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_2 conf_wrbc1_5)
+2306.0: -----waiting---- [2328.0]
+2328.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_1 conf_wrdc1_6)
+2328.0: -----waiting---- [2499.0]
+2499.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_6 conf_wrfc1_5)
+2499.0: -----waiting---- [2508.0]
+2508.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_2 conf_wrec1_6)
+2508.0: -----waiting---- [2561.0]
+2561.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_1 conf_wrac1_4)
+2561.0: -----waiting---- [2666.0]
+2666.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_5 conf_wrbc1_3)
+2666.0: -----waiting---- [2688.0]
+2688.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_6 conf_wrdc1_4)
+2688.0: -----waiting---- [2921.0]
+2921.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_4 conf_wrac1_1)
+2921.0: -----waiting---- [3022.0]
+3022.0: @PlanEND 
+
+Plan-Length:29970
+Elapsed Time: 3022.0
+Metric (Search):3054.0
+Planning Time (msec): 67445
+Heuristic Time (msec): 51364
+Search Time (msec): 64126
+Expanded Nodes:92327
+States Evaluated:96308
+Fixed constraint violations during search (zero-crossing):0
+Number of Dead-Ends detected:0
+Number of Duplicates detected:478

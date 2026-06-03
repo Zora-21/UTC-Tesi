@@ -1,0 +1,85 @@
+0: -----waiting---- [301.0]
+301.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_1 conf_wrfc1_3)
+301.0: -----waiting---- [334.0]
+334.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_1 conf_wrcc1_2)
+334.0: -----waiting---- [336.0]
+336.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_1 conf_wrac1_2)
+336.0: -----waiting---- [343.0]
+343.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_1 conf_wrbc1_4)
+343.0: -----waiting---- [703.0]
+703.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_4 conf_wrbc1_1)
+703.0: -----waiting---- [765.0]
+765.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_1 conf_wrec1_4)
+765.0: -----waiting---- [1063.0]
+1063.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_1 conf_wrbc1_2)
+1063.0: -----waiting---- [1111.0]
+1111.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_3 conf_wrfc1_2)
+1111.0: -----waiting---- [1234.0]
+1234.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_2 conf_wrcc1_6)
+1234.0: -----waiting---- [1416.0]
+1416.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_2 conf_wrac1_4)
+1416.0: -----waiting---- [1471.0]
+1471.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_2 conf_wrfc1_3)
+1471.0: -----waiting---- [1478.0]
+1478.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_1 conf_wrdc1_5)
+1478.0: -----waiting---- [1485.0]
+1485.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_4 conf_wrec1_5)
+1485.0: -----waiting---- [1513.0]
+1513.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_2 conf_wrbc1_6)
+1513.0: -----waiting---- [1594.0]
+1594.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_6 conf_wrcc1_2)
+1594.0: -----waiting---- [1831.0]
+1831.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_3 conf_wrfc1_5)
+1831.0: -----waiting---- [1838.0]
+1838.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_5 conf_wrdc1_1)
+1838.0: -----waiting---- [1866.0]
+1866.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_4 conf_wrac1_3)
+1866.0: -----waiting---- [1873.0]
+1873.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_6 conf_wrbc1_2)
+1873.0: -----waiting---- [1935.0]
+1935.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_5 conf_wrec1_6)
+1935.0: -----waiting---- [1954.0]
+1954.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_2 conf_wrcc1_5)
+1954.0: -----waiting---- [2191.0]
+2191.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_5 conf_wrfc1_6)
+2191.0: -----waiting---- [2198.0]
+2198.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_1 conf_wrdc1_4)
+2198.0: -----waiting---- [2226.0]
+2226.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_3 conf_wrac1_5)
+2226.0: -----waiting---- [2233.0]
+2233.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_2 conf_wrbc1_3)
+2233.0: -----waiting---- [2314.0]
+2314.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_5 conf_wrcc1_3)
+2314.0: -----waiting---- [2551.0]
+2551.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_6 conf_wrfc1_2)
+2551.0: -----waiting---- [2558.0]
+2558.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_4 conf_wrdc1_1)
+2558.0: -----waiting---- [2565.0]
+2565.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_6 conf_wrec1_1)
+2565.0: -----waiting---- [2586.0]
+2586.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_5 conf_wrac1_3)
+2586.0: -----waiting---- [2593.0]
+2593.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_3 conf_wrbc1_1)
+2593.0: -----waiting---- [2918.0]
+2918.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_1 conf_wrdc1_2)
+2918.0: -----waiting---- [2925.0]
+2925.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_1 conf_wrec1_5)
+2925.0: -----waiting---- [2944.0]
+2944.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_3 conf_wrcc1_6)
+2944.0: -----waiting---- [2946.0]
+2946.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_3 conf_wrac1_6)
+2946.0: -----waiting---- [2953.0]
+2953.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_1 conf_wrbc1_2)
+2953.0: -----waiting---- [3113.0]
+
+Plan-Length:29173
+Elapsed Time: 3113.0
+Metric (Search):3149.0
+Planning Time (msec): 612330
+Heuristic Time (msec): 434448
+Search Time (msec): 609009
+Expanded Nodes:1470168
+States Evaluated:1527437
+Fixed constraint violations during search (zero-crossing):0
+Number of Dead-Ends detected:0
+Number of Duplicates detected:0

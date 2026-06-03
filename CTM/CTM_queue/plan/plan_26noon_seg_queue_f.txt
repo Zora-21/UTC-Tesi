@@ -1,0 +1,40 @@
+0: -----waiting---- [334.0]
+334.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_1 conf_wrcc1_6)
+334.0: -----waiting---- [336.0]
+336.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_1 conf_wrac1_2)
+336.0: -----waiting---- [343.0]
+343.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_1 conf_wrbc1_4)
+343.0: -----waiting---- [1414.0]
+1414.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_6 conf_wrcc1_2)
+1414.0: -----waiting---- [1423.0]
+1423.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_4 conf_wrbc1_1)
+1423.0: -----waiting---- [1506.0]
+1506.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_2 conf_wrac1_6)
+1506.0: -----waiting---- [1561.0]
+1561.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_1 conf_wrfc1_2)
+1561.0: -----waiting---- [1866.0]
+1866.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_6 conf_wrac1_5)
+1866.0: -----waiting---- [1873.0]
+1873.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_1 conf_wrbc1_3)
+1873.0: -----waiting---- [1921.0]
+1921.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_2 conf_wrfc1_3)
+1921.0: -----waiting---- [1928.0]
+1928.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_1 conf_wrdc1_2)
+1928.0: -----waiting---- [1935.0]
+1935.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_1 conf_wrec1_6)
+1935.0: -----waiting---- [1954.0]
+1954.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_2 conf_wrcc1_4)
+1954.0: -----waiting---- [2132.0]
+2132.0: @PlanEND 
+
+Plan-Length:35124
+Elapsed Time: 2132.0
+Metric (Search):2145.0
+Planning Time (msec): 63300
+Heuristic Time (msec): 50238
+Search Time (msec): 62113
+Expanded Nodes:82113
+States Evaluated:87857
+Fixed constraint violations during search (zero-crossing):0
+Number of Dead-Ends detected:0
+Number of Duplicates detected:0

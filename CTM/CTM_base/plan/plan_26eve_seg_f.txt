@@ -1,0 +1,52 @@
+0: -----waiting---- [314.0]
+314.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_1 conf_wrcc1_4)
+314.0: -----waiting---- [326.0]
+326.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_1 conf_wrbc1_2)
+326.0: -----waiting---- [339.0]
+339.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_1 conf_wrfc1_5)
+339.0: -----waiting---- [348.0]
+348.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_1 conf_wrdc1_4)
+348.0: -----waiting---- [708.0]
+708.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_1 conf_wrec1_2)
+708.0: -----waiting---- [789.0]
+789.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_5 conf_wrfc1_3)
+789.0: -----waiting---- [1068.0]
+1068.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_2 conf_wrec1_6)
+1068.0: -----waiting---- [1239.0]
+1239.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_3 conf_wrfc1_2)
+1239.0: -----waiting---- [1428.0]
+1428.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_6 conf_wrec1_1)
+1428.0: -----waiting---- [1484.0]
+1484.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_4 conf_wrcc1_2)
+1484.0: -----waiting---- [1518.0]
+1518.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_4 conf_wrdc1_6)
+1518.0: -----waiting---- [1599.0]
+1599.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_2 conf_wrfc1_4)
+1599.0: -----waiting---- [1676.0]
+1676.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_2 conf_wrbc1_3)
+1676.0: -----waiting---- [1931.0]
+1931.0: (changeConfiguration wrac1_stage4 wrac1 conf_wrac1_1 conf_wrac1_5)
+1931.0: -----waiting---- [1934.0]
+1934.0: (changeConfiguration wrcc1_stage6 wrcc1 conf_wrcc1_2 conf_wrcc1_5)
+1934.0: -----waiting---- [1959.0]
+1959.0: (changeConfiguration wrfc1_stage3 wrfc1 conf_wrfc1_4 conf_wrfc1_1)
+1959.0: -----waiting---- [2036.0]
+2036.0: (changeConfiguration wrbc1_stage5 wrbc1 conf_wrbc1_3 conf_wrbc1_1)
+2036.0: -----waiting---- [2058.0]
+2058.0: (changeConfiguration wrec1_stage4 wrec1 conf_wrec1_1 conf_wrec1_2)
+2058.0: -----waiting---- [2148.0]
+2148.0: (changeConfiguration wrdc1_stage4 wrdc1 conf_wrdc1_6 conf_wrdc1_2)
+2148.0: -----waiting---- [2220.0]
+2220.0: @PlanEND 
+
+Plan-Length:18214
+Elapsed Time: 2220.0
+Metric (Search):2239.0
+Planning Time (msec): 31469
+Heuristic Time (msec): 23416
+Search Time (msec): 30319
+Expanded Nodes:67052
+States Evaluated:69061
+Fixed constraint violations during search (zero-crossing):0
+Number of Dead-Ends detected:0
+Number of Duplicates detected:675
